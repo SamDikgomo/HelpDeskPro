@@ -1,0 +1,16 @@
+# Build files
+bin/
+obj/
+
+# Visual Studio files
+.vs/
+*.user
+*.suo
+
+# Development settings and private configuration
+appsettings.Development.json
+secrets.json
+
+# Operating system files
+.DS_Store
+Thumbs.db
