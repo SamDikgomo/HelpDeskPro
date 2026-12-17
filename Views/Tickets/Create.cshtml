@@ -1,0 +1,51 @@
+ 
+@model HelpDeskPro.Models.Ticket
+
+@{
+    ViewData["Title"] = "Create Ticket";
+}
+
+<div class="container py-5">
+    <h1 class="text-primary mb-4">Create New Support Ticket</h1>
+
+    <div class="card shadow-sm p-4">
+        <form asp-action="Create" method="post">
+
+            <div class="mb-3">
+                <label asp-for="RequesterName" class="form-label">Requester Name</label>
+                <input asp-for="RequesterName" class="form-control"
+                       placeholder="Enter your name" required />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Subject" class="form-label">Subject</label>
+                <input asp-for="Subject" class="form-control"
+                       placeholder="Enter ticket subject" required />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">Description</label>
+                <textarea asp-for="Description" class="form-control"
+                          rows="4" placeholder="Describe the issue"
+                          required></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Priority" class="form-label">Priority</label>
+                <select asp-for="Priority" class="form-select">
+                    <option>Low</option>
+                    <option>Medium</option>
+                    <option>High</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Submit Ticket
+            </button>
+
+            <a asp-controller="Home" asp-action="Index"
+               class="btn btn-secondary">Cancel</a>
+
+        </form>
+    </div>
+</div>
