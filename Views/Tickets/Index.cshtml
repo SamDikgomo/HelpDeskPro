@@ -1,0 +1,87 @@
+@model IEnumerable<HelpDeskPro.Models.Ticket>
+
+@{
+    ViewData["Title"] = "Support Tickets";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Support Tickets</h2>
+            <p class="text-muted">View and manage submitted support requests.</p>
+        </div>
+
+        <a asp-controller="Tickets"
+           asp-action="Create"
+           class="btn btn-primary">
+            + Create New Ticket
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="card shadow-sm border-0 p-5 text-center">
+            <h5>No support tickets yet</h5>
+            <p class="text-muted">
+                Submitted support requests will appear here.
+            </p>
+            <div>
+                <a asp-action="Create" class="btn btn-primary">
+                    Submit Your First Ticket
+                </a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm border-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Requester</th>
+                            <th>Subject</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Date Created</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var ticket in Model)
+                        {
+                            <tr>
+                                <td>#@ticket.Id</td>
+                                <td>@ticket.RequesterName</td>
+                                <td>@ticket.Subject</td>
+                                <td>@ticket.Priority</td>
+                                <td>
+                                    <span class="badge bg-success">
+                                        @ticket.Status
+                                    </span>
+                                </td>
+                                <td>@ticket.CreatedAt.ToString("dd MMM yyyy")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+
+    <div class="mt-4">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+            Back to Dashboard
+        </a>
+    </div>
+
+</div>
